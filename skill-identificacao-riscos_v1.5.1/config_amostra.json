@@ -1,0 +1,191 @@
+{
+  "versao_skill": "1.5.1",
+  "pasta_raiz_entrada": {
+    "id": "1Eq1MOpeR0tzmoZXyH-JxNZPJnywTVDw2",
+    "titulo": "4. Documentos Identificação Claude"
+  },
+  "pasta_saida": {
+    "id": "1qbiXYs_j3jHqJKPu88aOdInfNzulFxqR",
+    "titulo": "04. Resultados Análise Claude"
+  },
+  "conjuntos": {
+    "treinamento": {
+      "rotulo": "01. Treinamento",
+      "pasta_entrada_id": "1TlxjA0e5VoPjmJWWy_xpMK326e6AEbRB",
+      "obras": [
+        "OBR-001",
+        "OBR-002",
+        "OBR-003",
+        "OBR-005",
+        "OBR-006",
+        "OBR-007",
+        "OBR-008",
+        "OBR-010",
+        "OBR-012",
+        "OBR-013",
+        "OBR-014",
+        "OBR-016",
+        "OBR-017",
+        "OBR-018",
+        "OBR-019",
+        "OBR-020"
+      ],
+      "pasta_controle_titulo": "_treinamento_identificacao_riscos",
+      "experimentos_arquivados": [
+        "TRE-01",
+        "TRE-02",
+        "TRE-03",
+        "TRE-04",
+        "TRE-05"
+      ],
+      "prefixo_arquivo": "TREINO",
+      "processada_somente_em": "rodadas R1, R2 e R3 (Treinamento_R1/R2/R3.xlsx)",
+      "nota_experimentos_antigos": "TRE-01 a TRE-05: histórico de desenvolvimento em 00. Old; não fazem parte das rodadas"
+    },
+    "avaliacao_final": {
+      "rotulo": "02. Análise",
+      "pasta_entrada_id": "17xQ7EYO4syKdYow1NQhPbJxIIZA5LUBi",
+      "obras": [
+        "OBR-004",
+        "OBR-009",
+        "OBR-011",
+        "OBR-015"
+      ],
+      "pasta_controle_titulo": null,
+      "pasta_controle_arquivada": "_controle_identificacao_riscos (em 00. Old; sem uso desde a v1.3.0)",
+      "prefixo_arquivo": "AVALIACAO",
+      "prefixo_experimento": "AVF",
+      "processada_somente_em": "rodadas R1, R2 e R3 com skill congelada (Avaliacao_R1/R2/R3.xlsx)"
+    }
+  },
+  "rodadas_formais": {
+    "rodadas": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "planilhas": {
+      "treinamento": "Treinamento_{rodada}.xlsx",
+      "avaliacao_final": "Avaliacao_{rodada}.xlsx"
+    },
+    "modelo_excel": "assets/modelo_identificacao.xlsx (modelo da pesquisadora, Identificacao_Riscos_Claude_R1.xlsx)",
+    "exige_congelamento": {
+      "treinamento": false,
+      "avaliacao_final": true
+    },
+    "versao_no_treinamento": "registrada por execução (versão e SHA-256 da skill); calibrações entre rodadas são permitidas",
+    "modelo": "avaliação: fixado no congelamento (modelo_rodadas); treinamento: fixado na primeira execução do arquivo. Mudanças são bloqueadas",
+    "subagente": "ferramenta Agent, tipo geral, sem sobrescrever o modelo (herda o da sessão)",
+    "max_tentativas_por_obra": 3,
+    "tipos_falha_tecnica": {
+      "download": "falha ao baixar documento(s) do Drive",
+      "ferramenta": "ferramenta de extração ausente ou com erro",
+      "filtro_duvida": "dúvida de delimitação de matriz (código 3); não se repete: falha definitiva",
+      "subagente": "subagente interrompido, sem resultado ou com resultado inválido",
+      "modelo": "mudança de modelo detectada antes ou depois da execução",
+      "limite_contexto": "execução interrompida por limite de contexto ou de tempo",
+      "outra": "outra falha técnica, descrita no motivo"
+    },
+    "parametros": {
+      "extracao_dpi": 110,
+      "extracao_dpi_grafico": 200,
+      "extracao_max_imagens": 40
+    },
+    "planilha_na_pasta": "saida",
+    "pasta_local_temporaria": "/tmp/identificacao_riscos/_planilhas",
+    "organizacao": "uma planilha por conjunto e rodada (6 no total); cada uma só com os resultados da sua rodada",
+    "identificacoes": {
+      "treinamento": 48,
+      "avaliacao_final": 12
+    },
+    "parametros_por_versao": {
+      "descricao": "Parâmetros exigidos conforme a versão que executou (resultados históricos não são alterados).",
+      "ate_1.4.1": [
+        "extracao_dpi",
+        "extracao_max_imagens"
+      ],
+      "a_partir_de_1.5.0": [
+        "extracao_dpi",
+        "extracao_dpi_grafico",
+        "extracao_max_imagens"
+      ]
+    },
+    "triagem_ocr": {
+      "descricao": "v1.5.0: triagem por OCR (só para o filtro; o texto OCR não é entregue ao identificador).",
+      "motor": "tesseract",
+      "idioma": "por",
+      "dpi_ocr": 300,
+      "confianca_minima": 60,
+      "palavras_minimas": 15,
+      "texto_minimo_pagina": 80,
+      "limite_ocultacao_conservadora": 0.3,
+      "tempo_maximo_pagina_s": 180,
+      "palavras_alta_confianca_minimas": 20
+    },
+    "tamanho_maximo_download_bytes": 10485760,
+    "tamanho_parte_bytes": 9437184,
+    "arquivos_fixados": {
+      "descricao": "v1.5.1: arquivos da avaliação fixados por metadados do Drive (somente metadados, sem leitura de conteúdo). São as versões comprimidas pela pesquisadora dos PDFs acima do limite de download do conector (10 MB). O original permanece no Drive, preservado e não alterado; não é baixado (acima do limite) e é registrado em documentos_excluidos com o motivo 'substituído pela versão comprimida <caminho> (acima do limite de download)'. preparar_obra.py confere caminho e tamanho (e SHA-256, quando fixado); rodada.py consolidar exige, na avaliação, tamanho e SHA-256 iguais aos fixados; congelar_versao.py recusa o congelamento enquanto faltar SHA-256. Duplicatas aparentes entre pastas não são excluídas.",
+      "metadados_conferidos_em": "2026-11-21",
+      "arquivos": [
+        {
+          "obra": "OBR-011",
+          "caminho": "DOC-00036_compressed.pdf",
+          "drive_id": "1K-oDPq_BT_9zpdDbjLmZwmKzK97OJcoL",
+          "titulo": "DOC-00036_compressed.pdf",
+          "mime": "application/pdf",
+          "bytes": 3597585,
+          "modificado_em": "2026-11-21T17:36:20.087Z",
+          "etag": "MjAyNi0xMS0yMVQxNzozNjoyMC4wODda",
+          "sha256": "7163d388ffec0abb6ecc35095bd1a3e0e5a50f5c40f9caa17ed5ff323769b6dd",
+          "substitui": {
+            "caminho": "DOC-00036.pdf",
+            "drive_id": "1iPAVNpAHiVqrKANaqileWcUNrEKDIDfv",
+            "bytes": 11567853,
+            "motivo": "acima do limite de download (10 MB); original preservado no Drive"
+          },
+          "sha256_origem": "calculado pela pesquisadora no próprio computador sobre o arquivo do Drive (informado em 21/11/2026)"
+        },
+        {
+          "obra": "OBR-015",
+          "caminho": "DOC-00070/Projeto Sondagem e outros_compressed.pdf",
+          "drive_id": "1uiIQE4q7lyUSTkoCISGtjUZBICKSCc-P",
+          "titulo": "Projeto Sondagem e outros_compressed.pdf",
+          "mime": "application/pdf",
+          "bytes": 7670154,
+          "modificado_em": "2026-11-21T17:37:49.946Z",
+          "etag": "MjAyNi0xMS0yMVQxNzozNzo0OS45NDZa",
+          "sha256": "3aeca5ff85b000703963daf0d286120b275d1e32a8622cba8abda2b1377b6e62",
+          "substitui": {
+            "caminho": "DOC-00070/Projeto Sondagem e outros.pdf",
+            "drive_id": "1ORwW8wrgeh8kXOzbVRhxUFvhG4R_DBzr",
+            "bytes": 15076333,
+            "motivo": "acima do limite de download (10 MB); original preservado no Drive"
+          },
+          "sha256_origem": "calculado pela pesquisadora no próprio computador sobre o arquivo do Drive (informado em 21/11/2026)"
+        }
+      ],
+      "sha256_registrados_em": "2026-11-21"
+    }
+  },
+  "pasta_arquivo_morto": {
+    "titulo": "00. Old",
+    "uso": "histórico; nunca lido por scripts, subagentes ou rodadas"
+  },
+  "obras_excluidas_da_amostra": {
+    "OBR-021": "pasta na lixeira do Drive em 2026-11-17; fora da amostra de 20 obras",
+    "OBR-022": "usada no piloto da v1.0.0 (desenvolvimento da skill); pastas na lixeira; não pode integrar a avaliação final"
+  },
+  "pastas_autorizadas": [
+    "1TlxjA0e5VoPjmJWWy_xpMK326e6AEbRB",
+    "17xQ7EYO4syKdYow1NQhPbJxIIZA5LUBi",
+    "1Eq1MOpeR0tzmoZXyH-JxNZPJnywTVDw2",
+    "1qbiXYs_j3jHqJKPu88aOdInfNzulFxqR"
+  ],
+  "acesso_proibido": {
+    "1--b9Q3jh2szp1hYsPEchHmhICTMkCTJd": "pasta 03. Resultados Análise Manual",
+    "1ufUjKgiWlWI1jBrOqIisW5pCn-8loEeW": "pasta 3. Documentos Identificação Manual",
+    "1fHebUt4aFeTRT168hgSfjxoiPQNkIzE1": "arquivo Identificacao_Riscos_Manual.xlsx"
+  },
+  "verificado_em": "2026-11-17 (somente metadados)"
+}
